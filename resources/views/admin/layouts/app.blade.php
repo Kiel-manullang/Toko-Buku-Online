@@ -9,7 +9,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6; /* Default light gray background untuk body */
+            background-color: #f3f4f6; 
 
             /* --- OPSI BACKGROUND IMAGE KUSTOM (UNCOMMENT DAN SESUAIKAN) --- */
             /* Jika Anda ingin menggunakan gambar sebagai background utama panel admin: */
@@ -20,8 +20,7 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
 
-            /* Opsional: Tambahkan overlay gelap di atas gambar untuk keterbacaan teks yang lebih baik. */
-            /* Sesuaikan opacity (0.0 - 1.0) di sini. Misalnya, 0.5 = 50% gelap. */
+            
             background-color: rgba(0, 0, 0, 0.5); /* Warna overlay hitam transparan */
             background-blend-mode: overlay;
             */
