@@ -91,4 +91,21 @@ Route::middleware(['auth', AdminMiddleware::class])->group(function () {
         'index' => 'admin.users.index',
         'show' => 'admin.users.show',
     ])->except(['create', 'store', 'edit', 'update', 'destroy']);
+
+    // 4. TOMBOL RAHASIA SETUP DATABASE SQLITE DI RAILWAY (PENTING!)
+Route::get('/setup-perpus-railway', function() {
+    try {
+        // Buat folder & file database di Volume /data
+        if (!file_exists('/data/database.sqlite')) {
+            if (!is_dir('/data')) { mkdir('/data', 0777, true); }
+            touch('/data/database.sqlite');
+        }
+        // Jalankan migrasi dan isi data buku
+        Artisan::call('migrate:fresh', ['--seed' => true, '--force' => true]);
+        Artisan::call('storage:link');
+        return "🎉 BERHASIL TOTAL SAHABATKUH! Website Perpus Online sudah live. Silakan login.";
+    } catch (\Exception $e) {
+        return "Gagal: " . $e->getMessage();
+    }
+});
 });
