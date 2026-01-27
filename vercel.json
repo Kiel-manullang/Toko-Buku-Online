@@ -2,19 +2,15 @@
     "version": 2,
     "builds": [
         {
-            "src": "/api/index.php",
-            "use": "vercel-php@0.7.1"
+            "src": "api/index.php",
+            "use": "vercel-php@0.6.2"
         },
         {
-            "src": "/public/**",
+            "src": "public/**",
             "use": "@vercel/static"
         }
     ],
     "routes": [
-        {
-            "src": "/(css|js|images|fonts)/(.*)",
-            "dest": "/public/$1/$2"
-        },
         {
             "src": "/build/(.*)",
             "dest": "/public/build/$1"
@@ -23,14 +19,5 @@
             "src": "/(.*)",
             "dest": "/api/index.php"
         }
-    ],
-    "env": {
-        "APP_ENV": "production",
-        "APP_DEBUG": "false",
-        "APP_KEY": "base64:Annt1L1xVSv70gAOpM5Ni6ZeN8G6xssx9Pt6FveAsIs=",
-        "DB_CONNECTION": "sqlite",
-        "SESSION_DRIVER": "cookie",
-        "CACHE_STORE": "array",
-        "LOG_CHANNEL": "stderr"
-    }
+    ]
 }
